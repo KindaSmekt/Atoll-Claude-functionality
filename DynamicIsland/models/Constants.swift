@@ -1402,6 +1402,12 @@ extension Defaults.Keys {
     static let showDiskGraph = Key<Bool>("showDiskGraph", default: false)
     static let cpuTemperatureUnit = Key<LockScreenWeatherTemperatureUnit>("cpuTemperatureUnit", default: .matchingSystemPreference)
     
+    // MARK: Claude Tab
+    static let enableClaudeTab = Key<Bool>("enableClaudeTab", default: true)
+    static let claudeTabWidth = Key<Double>("claudeTabWidth", default: 640)
+    static let claudeTabHeight = Key<Double>("claudeTabHeight", default: 520)
+    static let claudeTabStickyMode = Key<Bool>("claudeTabStickyMode", default: false)
+
     // MARK: Terminal Feature
     static let enableTerminalFeature = Key<Bool>("enableTerminalFeature", default: false)
     static let terminalShellPath = Key<String>("terminalShellPath", default: "/bin/zsh")

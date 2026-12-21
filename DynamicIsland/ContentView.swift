@@ -1443,6 +1443,8 @@ struct ContentView: View {
                                     NotchClipboardView()
                                 case .terminal:
                                     NotchTerminalView()
+                                case .claude:
+                                    NotchClaudeView()
                                 case .extensionExperience:
                                     if let payload = currentExtensionTabPayload() {
                                         ExtensionNotchExperienceTabView(payload: payload)
@@ -2774,7 +2776,7 @@ struct ContentView: View {
         // Without this, the hover-exit timer closes the panel mid-drag, tearing
         // down the NSView that is acting as the drag source and cancelling the
         // session — an independent second cause of "drag-out doesn't work".
-        coordinator.firstLaunch || hasAnyActivePopovers() || vm.isAutoCloseSuppressed || ShelfSelectionModel.shared.isDragging || ClipboardManager.shared.isDraggingItem || SharingStateManager.shared.preventNotchClose || (Defaults[.terminalStickyMode] && coordinator.currentView == .terminal)
+        coordinator.firstLaunch || hasAnyActivePopovers() || vm.isAutoCloseSuppressed || ShelfSelectionModel.shared.isDragging || ClipboardManager.shared.isDraggingItem || SharingStateManager.shared.preventNotchClose || (Defaults[.terminalStickyMode] && coordinator.currentView == .terminal) || (Defaults[.claudeTabStickyMode] && coordinator.currentView == .claude)
     }
     
     // Helper to prevent rapid haptic feedback

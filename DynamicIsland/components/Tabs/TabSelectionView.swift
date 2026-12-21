@@ -56,6 +56,7 @@ struct TabSelectionView: View {
     @Default(.enableThirdPartyExtensions) private var enableThirdPartyExtensions
     @Default(.enableExtensionNotchExperiences) private var enableExtensionNotchExperiences
     @Default(.enableExtensionNotchTabs) private var enableExtensionNotchTabs
+    @Default(.enableClaudeTab) private var enableClaudeTab
     // Observed so the tab list refreshes when the Home tab's content toggles change.
     @Default(.showCalendar) private var showCalendar
     @Default(.showMirror) private var showMirror
@@ -125,6 +126,9 @@ struct TabSelectionView: View {
         if coordinator.availableStandardTabs.contains(.terminal) {
             tabsArray.append(TabModel(label: "Terminal", icon: "apple.terminal", view: .terminal))
         }
+        if Defaults[.enableClaudeTab] && !Defaults[.enableMinimalisticUI] {
+            tabsArray.append(TabModel(label: "Claude", icon: "sparkle", view: .claude))
+        }
         if extensionTabsEnabled {
             for payload in extensionTabPayloads {
                 guard let tab = payload.descriptor.tab else { continue }
@@ -167,10 +171,21 @@ struct TabSelectionView: View {
                 let isSelected = isSelected(tab)
                 let activeAccent = tab.accentColor ?? .white
 
-                // Render the tab button
-                TabButton(label: tab.label, icon: tab.icon, selected: isSelected) {
-                    select(tab)
+                // Render the tab button. The Claude tab, once selected, grows a
+                // second half behind a divider that opens the Claude desktop app.
+                HStack(spacing: 8) {
+                    TabButton(label: tab.label, icon: tab.icon, selected: isSelected) {
+                        select(tab)
+                    }
+                    if tab.view == .claude && isSelected && !vertical {
+                        ClaudeAppLaunchButton {
+                            vm.close()
+                        }
+                        .transition(.move(edge: .leading).combined(with: .opacity))
+                    }
                 }
+                .animation(.spring(response: 0.3, dampingFraction: 0.8), value: isSelected)
+                .padding(.horizontal, tab.view == .claude && isSelected && !vertical ? 8 : 0)
                 .frame(width: vertical ? 30 : nil, height: 26)
                 .foregroundStyle(isSelected ? activeAccent : .gray)
                 .background {
