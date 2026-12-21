@@ -7604,6 +7604,11 @@ struct Shortcuts: View {
                 }
 
                 Section {
+                    KeyboardShortcuts.Recorder("Toggle Claude Tab:", name: .toggleClaudeTab)
+                        .disabled(!enableShortcuts || !Defaults[.enableClaudeTab])
+                }
+
+                Section {
                     HStack {
                         VStack(alignment: .leading) {
                             KeyboardShortcuts.Recorder("Toggle Terminal Tab:", name: .toggleTerminalTab)

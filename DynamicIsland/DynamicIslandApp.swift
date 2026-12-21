@@ -1588,6 +1588,26 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
 
+        KeyboardShortcuts.onKeyDown(for: .toggleClaudeTab) { [weak self] in
+            guard let self else { return }
+            guard Defaults[.enableShortcuts], Defaults[.enableClaudeTab] else { return }
+
+            if vm.notchState == .closed {
+                closeNotchWorkItem?.cancel()
+                closeNotchWorkItem = nil
+                vm.open(target: .claude)
+                ClaudeWebViewStore.shared.focus()
+            } else if coordinator.currentView == .claude {
+                coordinator.suppressHoverOpen()
+                vm.close()
+            } else {
+                closeNotchWorkItem?.cancel()
+                closeNotchWorkItem = nil
+                coordinator.currentView = .claude
+                ClaudeWebViewStore.shared.focus()
+            }
+        }
+
         KeyboardShortcuts.onKeyDown(for: .screenAssistantPanel) {
             guard Defaults[.enableShortcuts], Defaults[.enableScreenAssistant] else { return }
 
@@ -1603,6 +1623,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         updateShortcut(.colorPickerPanel, isEnabled: Defaults[.enableShortcuts] && Defaults[.enableColorPickerFeature])
         updateShortcut(.screenAssistantPanel, isEnabled: Defaults[.enableShortcuts] && Defaults[.enableScreenAssistant])
         updateShortcut(.toggleTerminalTab, isEnabled: Defaults[.enableShortcuts] && Defaults[.enableTerminalFeature])
+        updateShortcut(.toggleClaudeTab, isEnabled: Defaults[.enableShortcuts] && Defaults[.enableClaudeTab])
         updateShortcut(.toggleCaffeinate, isEnabled: Defaults[.enableShortcuts] && Defaults[.enableCaffeinate])
     }
 

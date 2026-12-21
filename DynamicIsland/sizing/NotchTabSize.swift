@@ -72,6 +72,9 @@ func notchTabContentSize(
         let screenHeight = NSScreen.main?.visibleFrame.height ?? 800
         let maxFraction = Defaults[.terminalMaxHeightFraction]
         size.height = min(screenHeight * maxFraction, max(300, screenHeight * maxFraction))
+    case .claude:
+        size.width = min(max(size.width, CGFloat(Defaults[.claudeTabWidth])), maxAllowedNotchWidth())
+        size.height = CGFloat(Defaults[.claudeTabHeight])
     case .extensionExperience:
         if let preferred = extensionTabPreferredHeight(baseSize: baseSize) {
             size.height = preferred
